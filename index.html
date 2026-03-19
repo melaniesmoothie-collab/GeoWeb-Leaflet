@@ -1,0 +1,77 @@
+<<!DOCTYPE html>
+<html lang="fr"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEO 6302 - Initialisation technique (Leaflet)</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        /* Caractéristique de la carte (CSS) */
+        #map {
+            height: 800px;  /* Hauteur de la carte */
+            width: 100%;    /* Largueur maximale de la carte */
+            border: 2px solid #333; /* Bordure de la carte */
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1>Projet de verdissement urbain</h1>
+        <p>Centre-ville de Montréal</p>
+    </header>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+
+        // Coordonnées de Montréal avec l'échelle de la carte (15)
+        var carte = L.map('map').setView([45.502355353, -73.569109087], 15);
+
+        // Basemap (rastertiles/voyager) avec attribution
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(carte); // Affichage de la basemap sur la carte
+
+        // Ajout d'un marqueur avec son popup
+        L.marker([45.502355353, -73.569109087])
+        .addTo(carte) // Affichage du marqueur sur la carte
+        .bindPopup("Centre-ville de Montréal") // Titre avec clique
+        .bindTooltip("Centre-ville de Montréal"); // Titre sans clique
+
+        // Ajout d'un cercle autour du marqueur avec un rayon de 1000m
+        L.circle([45.502355353, -73.569109087], { // Coordonnée du centre
+          radius: 1000, // Rayon
+          color: '#fec44f', // Couleur
+          fillOpacity: 0.1 // Transparence
+        }).addTo(carte); // Affichage du cercle sur la carte
+
+        // Zone qui délimite le secteur ayant le moins de végétation dans le centre-ville
+        var zone = L.polygon([ // Coordonnée de la zone (polygone)
+          [45.499981256, -73.572873465],
+          [45.496969903, -73.566906472],
+          [45.492572084, -73.572191523],
+          [45.495057850, -73.577817544]
+        ], {
+          color: '#d95f0e', // Couleur du polygone
+        }).addTo(carte); // Affichage du polygone sur la carte
+
+        zone.bindPopup("Faible taux de végétation"); // Titre de la zone avec clique
+        zone.bindTooltip("Faible taux de végétation"); // Titre de la zone sans clique
+
+        // Afficher les coordonnées au clic sur la carte
+        carte.on('click', function(e) {
+            L.popup()
+                .setLatLng(e.latlng)
+                .setContent("Coordonnées :<br>" + e.latlng.toString())
+                .openOn(carte);
+        });
+
+    </script>
+
+</body>
+</html>
